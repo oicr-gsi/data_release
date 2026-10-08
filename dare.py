@@ -4619,8 +4619,7 @@ def get_file_info(provenance_data, libraries_file, cases, casefile, workflowfile
         to_remove = [case_id for case_id in file_info if len(file_info[case_id]) == 0]        
         for i in to_remove:
             del file_info[i]
-    
-    
+   
     return file_info
     
 
@@ -4914,7 +4913,7 @@ def case_signoff(args):
     else:
         file_info = get_file_info(provenance_data, args.libraries, args.cases, args.casefile,
                                   args.workflowfile, args.workflowids, args.release_files,
-                                  args.analyses, args.project, args.runs, keep_fastq=True)
+                                  args.analyses, args.project, args.runs)
 
     print('extracted data for {0} files'.format(len(file_info))) 
 
