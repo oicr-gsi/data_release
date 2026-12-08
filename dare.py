@@ -4634,7 +4634,7 @@ def link_files(args):
     Parameters
     ----------
     - provenance (str): Path to json with production data. Default is
-                        /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json
+                        /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json
     - project (str): Project of interest
     - projects_dir (str): Parent directory containing the project subdirectories with file links.
                           Default is /.mounts/labs/gsiprojects/gsi/Data_Transfer/Release/PROJECTS/
@@ -4753,7 +4753,7 @@ def map_external_ids(args):
     Parameters
     ----------
     - provenance (str): Path to json with production data. Default is
-                        /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json
+                        /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json
     - project (str): Project of interest
     - projects_dir (str): Parent directory containing the project subdirectories with file links.
                           Default is /.mounts/labs/gsiprojects/gsi/Data_Transfer/Release/PROJECTS/
@@ -4811,7 +4811,7 @@ def mark_files_nabu(args):
     Parameters
     ----------    
     - provenance (str): Path to json with production data. Default is
-                        /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json
+                        /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json
     - nabu (str): URL of the Nabu API. Default is https://nabu-prod.gsi.oicr.on.ca
     - project (str): Project of interest
     - workflowfile (str | None): Path to the file with workflow ids
@@ -4875,7 +4875,7 @@ def case_signoff(args):
     Parameters
     ----------    
     - provenance (str): Path to json with production data. Default is
-                        /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json
+                        /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json
     - project (str): Project of interest
     - workflowfile (str | None): Path to the file with workflow ids
     - workflowids (list | None): List of workflow run Ids
@@ -5145,7 +5145,7 @@ if __name__ == '__main__':
     l_parser.add_argument('-n', '--name', dest='project_name', help='Project name used to create the project directory in gsi space')
     l_parser.add_argument('-pr', '--project', dest='project', help='Project name', required=True)
     l_parser.add_argument('-l', '--libraries', dest='libraries', help='File with libraries tagged for release. The first column is always the library. The second column is the run id and the third optional column is the lane number')
-    l_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
+    l_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
     l_parser.add_argument('-r', '--runs', dest='runs', nargs='*', help='List of run Ids')
     l_parser.add_argument('-f', '--files', dest='release_files', help='File with file names or full paths of files to release')
     l_parser.add_argument('-c', '--cases', dest='cases', nargs='*', help='List of case Ids')
@@ -5162,7 +5162,7 @@ if __name__ == '__main__':
     m_parser.add_argument('-n', '--name', dest='project_name', help='Project name used to create the project directory in gsi space')
     m_parser.add_argument('-pr', '--project', dest='project', help='Project name', required=True)
     m_parser.add_argument('-l', '--libraries', dest='libraries', help='File with libraries tagged for release. The first column is always the library. The second column is the run id and the third optional column is the lane number')
-    m_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
+    m_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
     m_parser.add_argument('-r', '--runs', dest='runs', nargs='*', help='List of run Ids')
     m_parser.add_argument('-c', '--cases', dest='cases', nargs='*', help='List of case Ids')
     m_parser.add_argument('-cf', '--casefile', dest='casefile', help='File with cases')
@@ -5175,7 +5175,7 @@ if __name__ == '__main__':
 
     # mark files in nabu 
     qc_parser = subparsers.add_parser('qc', help="Updates FileQC status in Nabu")
-    qc_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
+    qc_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
     qc_parser.add_argument('-pr', '--project', dest='project', help='Project name', required=True)
     qc_parser.add_argument('-wf', '--workflowfile', dest='workflowfile', help='Path to the file with workflow ids')
     qc_parser.add_argument('-wids', '--workflowids', dest='workflowids', nargs='*', help='List of workflow run Ids')
@@ -5195,7 +5195,7 @@ if __name__ == '__main__':
     
     # signoff cases in nabu 
     s_parser = subparsers.add_parser('signoff', help="Create case signoff in Nabu")
-    s_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
+    s_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
     s_parser.add_argument('-pr', '--project', dest='project', help='Project name', required=True)
     s_parser.add_argument('-wf', '--workflowfile', dest='workflowfile', help='Path to the file with workflow ids')
     s_parser.add_argument('-wids', '--workflowids', dest='workflowids', nargs='*', help='List of workflow run Ids')
@@ -5227,7 +5227,7 @@ if __name__ == '__main__':
     r_parser.add_argument('-i', '--investigators', dest='investigators', help='Comma-seprated list of investigator names')
     r_parser.add_argument('-u', '--user', dest='user', help='Name of the GSI personnel generating the report', required = True)
     r_parser.add_argument('-t', '--ticket', dest='ticket', help='Jira data release ticket code', required = True)
-    r_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch2/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
+    r_parser.add_argument('-pv', '--provenance', dest='provenance', default='/scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json', help='Path to the json with production data. Default is /scratch3/groups/gsi/production/pr_refill_v2/provenance_reporter.json')
     r_parser.add_argument('-r', '--runs', dest='runs', nargs='*', help='List of run Ids')
     r_parser.add_argument('-c', '--cases', dest='cases', nargs='*', help='List of case Ids')
     r_parser.add_argument('-cf', '--casefile', dest='casefile', help='File with cases')
@@ -5235,11 +5235,11 @@ if __name__ == '__main__':
     r_parser.add_argument('-f', '--files', dest='release_files', help='File with file names or full paths of files to release')
     r_parser.add_argument('-a', '--analyses', dest='analyses', help='Path to the json file storing analysis data')
     r_parser.add_argument('-d', '--directories', dest='directories', nargs='*', help='List of directories with links or files to mark in Nabu')
-    r_parser.add_argument('-bq', '--bamqc', dest='bamqc_db', default = '/scratch2/groups/gsi/production/qcetl_v1/bamqc4/latest', help='Path to the bamqc SQLite database. Default is /scratch2/groups/gsi/production/qcetl_v1/bamqc4/latest')
-    r_parser.add_argument('-dq', '--dnaseqqc', dest='dnaseqqc_db', default = '/scratch2/groups/gsi/production/qcetl_v1/dnaseqqc/latest', help='Path to the dnaseqqc SQLite database. Default is /scratch2/groups/gsi/production/qcetl_v1/dnaseqqc/latest')
-    r_parser.add_argument('-cq', '--cfmedipqc', dest='cfmedipqc_db', default = '/scratch2/groups/gsi/production/qcetl_v1/cfmedipqc/latest', help='Path to the cfmedip SQLite database. Default is /scratch2/groups/gsi/production/qcetl_v1/cfmedipqc/latest')
-    r_parser.add_argument('-rq', '--rnaseqqc', dest='rnaseqqc_db', default = '/scratch2/groups/gsi/production/qcetl_v1/rnaseqqc2/latest', help='Path to the rnaseq SQLite database. Default is /scratch2/groups/gsi/production/qcetl_v1/rnaseqqc2/latest')
-    r_parser.add_argument('-eq', '--emseqqc', dest='emseqqc_db', default = '/scratch2/groups/gsi/production/qcetl_v1/emseqqc/latest', help='Path to the emseq SQLite database. Default is /scratch2/groups/gsi/production/qcetl_v1/emseqqc/latest')
+    r_parser.add_argument('-bq', '--bamqc', dest='bamqc_db', default = '/scratch3/groups/gsi/production/qcetl_v1/bamqc4/latest', help='Path to the bamqc SQLite database. Default is /scratch3/groups/gsi/production/qcetl_v1/bamqc4/latest')
+    r_parser.add_argument('-dq', '--dnaseqqc', dest='dnaseqqc_db', default = '/scratch3/groups/gsi/production/qcetl_v1/dnaseqqc/latest', help='Path to the dnaseqqc SQLite database. Default is /scratch3/groups/gsi/production/qcetl_v1/dnaseqqc/latest')
+    r_parser.add_argument('-cq', '--cfmedipqc', dest='cfmedipqc_db', default = '/scratch3/groups/gsi/production/qcetl_v1/cfmedipqc/latest', help='Path to the cfmedip SQLite database. Default is /scratch3/groups/gsi/production/qcetl_v1/cfmedipqc/latest')
+    r_parser.add_argument('-rq', '--rnaseqqc', dest='rnaseqqc_db', default = '/scratch3/groups/gsi/production/qcetl_v1/rnaseqqc2/latest', help='Path to the rnaseq SQLite database. Default is /scratch3/groups/gsi/production/qcetl_v1/rnaseqqc2/latest')
+    r_parser.add_argument('-eq', '--emseqqc', dest='emseqqc_db', default = '/scratch3/groups/gsi/production/qcetl_v1/emseqqc/latest', help='Path to the emseq SQLite database. Default is /scratch3/groups/gsi/production/qcetl_v1/emseqqc/latest')
     r_parser.add_argument('-wf', '--workflowfile', dest='workflowfile', help='Path to the file with workflow ids')
     r_parser.add_argument('-wids', '--workflowids', dest='workflowids', nargs='*', help='List of workflow run Ids')
     r_parser.add_argument('--keep_html', dest='keep_html', action='store_true', help='Write html report if activated.')
